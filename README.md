@@ -1,11 +1,14 @@
 # Практикум по Битрикс24
 
-Три сценария проверки CRM для руководителей продаж и интеграторов. Все примеры учебные. Используйте тестовые записи без персональных данных.
+[Открыть все инструкции и чек-листы](https://osminog-project.github.io/bitrix24-crm-guides/)
 
-- [Передача переписки перед отпуском](chats.md) — проверьте права, уведомления и доставку ответа.
-- [Один звонок и два лида](calls.md) — сопоставьте события телефонии с действиями CRM.
-- [Перенос компаний из 1С](import.md) — проверьте повторную загрузку и обновление полей на [тестовом наборе](sample.csv).
+- [Как передать переписку в Битрикс24 перед отпуском менеджера](https://osminog-project.github.io/bitrix24-crm-guides/peredacha-chata.html) · [Markdown](chats.md)
+- [Почему один звонок создаёт два лида в Битрикс24](https://osminog-project.github.io/bitrix24-crm-guides/dubli-lidov.html) · [Markdown](calls.md)
+- [Как перенести компании из 1С в Битрикс24 без дублей](https://osminog-project.github.io/bitrix24-crm-guides/perenos-1c.html) · [Markdown](import.md)
+- [Как проверить сообщения с Авито и Telegram в Osminog Connect](https://osminog-project.github.io/bitrix24-crm-guides/avito-telegram.html) · [Markdown](connect.md)
 
-Для интерактивной проверки скачайте [index.html](index.html) и откройте в браузере. Результаты можно распечатать или сохранить в PDF. При перезагрузке отметки сбрасываются.
+[Скачать учебный набор для импорта](sample.csv)
 
-Авторы — [Osminog Project](https://osminog-b24.ru/?utm_source=github&utm_medium=referral&utm_campaign=crm_practice&utm_content=readme). Это независимые материалы команды внедрения. Вопросы по примерам можно оставлять в Issues без клиентских данных, паролей и скриншотов рабочих систем.
+Примеры вымышлены. Не размещайте клиентские данные в Issues.
+
+Автор — [Osminog Project](https://osminog-b24.ru/?utm_source=github&utm_medium=referral&utm_campaign=crm_practice&utm_content=readme).

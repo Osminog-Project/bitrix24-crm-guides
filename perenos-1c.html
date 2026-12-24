@@ -1,0 +1,72 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как перенести компании из 1С в Битрикс24 без дублей | Осминог</title><link rel="canonical" href="https://osminog-project.github.io/bitrix24-crm-guides/perenos-1c.html"><meta name="description" content="Проверьте повторный импорт и обновление полей на учебном CSV. Разберите, как различать филиалы и что делать с пустым ключом."><meta property="og:title" content="Как перенести компании из 1С в Битрикс24 без дублей"><meta property="og:description" content="Проверьте повторный импорт и обновление полей на учебном CSV. Разберите, как различать филиалы и что делать с пустым ключом."><meta property="og:url" content="https://osminog-project.github.io/bitrix24-crm-guides/perenos-1c.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://osminog-project.github.io/bitrix24-crm-guides/perenos-1c.html", "name": "Как перенести компании из 1С в Битрикс24 без дублей", "description": "Проверьте повторный импорт и обновление полей на учебном CSV. Разберите, как различать филиалы и что делать с пустым ключом.", "inLanguage": "ru", "author": {"@type": "Organization", "name": "Osminog Project", "url": "https://osminog-b24.ru/"}, "headline": "Как перенести компании из 1С в Битрикс24 без дублей"}</script><style>
+*{box-sizing:border-box}body{margin:0;color:#113936;background:#f4f4ec;font:18px/1.58 system-ui}main,header{max-width:980px;margin:auto;padding:5vw}header{background:#053a37;color:white;border-radius:0 0 32px 32px}strong,th{font-weight:750}h1{font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 25px}header b,header a{color:#cafe85}header a{display:inline-block;margin:8px 20px 0 0}article{padding:32px 0;border-bottom:1px solid #aebfb7}article>b{color:#0f7065}h2{font-size:clamp(28px,4vw,44px);line-height:1.13;letter-spacing:-.035em}h3{margin-top:32px}a{color:#08665d}li{margin:12px 0}table{border-collapse:collapse;font-size:clamp(12px,2vw,16px);width:100%;overflow-wrap:anywhere}td,th{padding:8px;text-align:left;border-bottom:1px solid #acc1b6}th{background:#d9e7da}blockquote,aside{margin:24px 0;padding:24px;background:white;border-radius:18px}label{display:block;margin:14px 0;cursor:pointer}input{width:20px;height:20px;vertical-align:middle;accent-color:#08665d}button{background:#063b38;color:white;border:0;padding:16px;border-radius:15px;font:inherit;cursor:pointer}footer{margin:32px 0}@media print{header,body{background:white;color:black}nav,button{display:none}aside,tr{break-inside:avoid}article{break-before:page}article:first-child{break-before:auto}}
+main,header{padding:clamp(22px,5vw,58px)}main{padding-top:24px}header h1{font-size:clamp(32px,5vw,55px);letter-spacing:-.035em;margin:24px 0 16px}article{padding:12px 0 30px}h2{font-size:clamp(24px,3vw,31px)}.card{display:block;background:white;padding:26px;margin:16px 0;border-radius:20px;text-decoration:none;color:#113936;border:2px solid transparent}.card:hover,.card:focus{border-color:#087764}.card h2{margin:12px 0}.card b{color:#0d7266;font-size:15px}.card span{font-weight:bold;display:block;margin-top:12px;color:#0d7266}button{cursor:pointer}body{overflow-wrap:anywhere}table{table-layout:fixed}header a{margin:0}aside{border:1px solid #aac9bf}footer{margin:18px 0;font-size:16px}@media print{header a{color:black}header,main{padding:0}body{font-size:13px}}</style></head><body><header><a href="index.html">← Все инструкции</a>　 /　 Обмен с 1С<h1>Как перенести компании из 1С в Битрикс24 без дублей</h1></header><main><article>
+<p>Перед массовой загрузкой проверьте, что произойдёт при повторном
+импорте одной и той же выборки. Если первая загрузка создала десять
+компаний, а вторая ещё десять, увеличивать объём пока рано.</p>
+<h3 id="сначала-определите-что-считается-одной-компанией">Сначала
+определите, что считается одной компанией</h2>
+<p>Допустим, в 1С два филиала одного юридического лица, а в CRM у
+каждого свой менеджер. Совпадающий ИНН сам по себе не даёт основания
+объединять филиалы. Решите, должны ли они стать двумя карточками или
+подразделениями одной компании.</p>
+<p>Для интеграции с постоянным обменом удобно хранить соответствие между
+устойчивым идентификатором записи источника и идентификатором компании в
+CRM. При нескольких базах добавьте обозначение базы. Сохранение
+идентификатора в поле само по себе не включает обновление. Проверьте,
+умеет ли ваш способ загрузки искать запись по этому полю.</p>
+<h3 id="прогон-на-четырёх-записях">Прогон на четырёх записях</h2>
+<p>Скачайте файл <a download="sample.csv" href="data:text/csv;base64,c291cmNlX2tleSxncm91cF9jb2RlLGNvbXBhbnksY2l0eQpBLTAxLEcxLNCc0LDRj9C6INCj0YfQtdCx0L3Ri9C5LNCe0LzRgdC6CkEtMDIsRzEs0JzQsNGP0Log0KPRh9C10LHQvdGL0Lkg0KTQuNC70LjQsNC7LNCi0L7QvNGB0LoKQS0wMyxHMizQnNCw0Y/QuiDQo9GH0LXQsdC90YvQuSDQn9C70Y7RgSzQn9C10YDQvNGMCixHMyzQn9GA0LjQvNC10YAg0LHQtdC3INC60LvRjtGH0LAs0J7QvNGB0LoK">sample.csv</a>. В нём вымышленные
+компании. Это набор для проверки логики сопоставления, а не готовая
+настройка импорта. Используйте изолированный тестовый контур без
+клиентских рассылок.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Запись</th>
+<th>Условие</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-01</td>
+<td>Новая компания</td>
+<td>Одна новая карточка</td>
+</tr>
+<tr class="even">
+<td>A-02</td>
+<td>Филиал с тем же групповым кодом</td>
+<td>В этом примере отдельная карточка</td>
+</tr>
+<tr class="odd">
+<td>A-03</td>
+<td>Другая компания с похожим названием</td>
+<td>Сохранена отдельно</td>
+</tr>
+<tr class="even">
+<td>Пустой ключ</td>
+<td>Нельзя уверенно определить запись</td>
+<td>Отложена для ручной проверки</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Начните с пустого тестового набора. После первого прохода ожидаются
+три карточки и одна запись в списке исключений.</li>
+<li>Повторите загрузку. Ожидаются ноль новых карточек и та же нерешённая
+запись.</li>
+<li>Измените город у A-03. Если по правилам проекта город обновляет 1С,
+должно измениться ровно одно поле у одной компании. Проверьте, что
+ответственный в CRM сохранился.</li>
+</ol>
+<h3 id="когда-остановить-перенос">Когда остановить перенос</h2>
+<p>Остановитесь, если пропали данные, один ключ связан с несколькими
+карточками или изменился ответственный без согласованного правила.
+Сохраните журнал и проверьте возможность отката на копии. До рабочей
+загрузки подготовьте резервную копию и согласуйте, кто разберёт
+исключения.</p>
+<p>Итог прогона можно записать одной строкой. «Получено 4, создано 3,
+обновлено 0, отложено 1. Повторно создано 0». Такой отчёт позволяет
+проверить результат без просмотра каждой карточки.</p>
+<aside><strong>Что удалось подтвердить</strong><label><input type="checkbox"> Созданы три записи, четвёртая отложена</label><label><input type="checkbox"> Повторный импорт не создал новых карточек</label><label><input type="checkbox"> Изменился только город у A-03</label></aside></article><p>Отметки сбрасываются при перезагрузке.</p><button onclick="window.print()">Распечатать или сохранить в PDF</button><p>Дальше по теме</p><a href="avito-telegram.html">Как проверить сообщения с Авито и Telegram в Osminog Connect</a><footer>Практикум подготовила команда <a href="https://osminog-b24.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=crm_practice&amp;utm_content=perenos-1c">Osminog Project</a>. Все примеры учебные.</footer></main></body></html>
